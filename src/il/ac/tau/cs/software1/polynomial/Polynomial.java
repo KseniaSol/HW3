@@ -6,14 +6,14 @@ package il.ac.tau.cs.software1.polynomial;
 public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
-	private double[] polynomial;
+	private double[] myPolynomial;
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		polynomial = new double[1];
-		polynomial[0] = 0f;
+		myPolynomial = new double[1];
+		myPolynomial[0] = 0f;
 	}
 
 	/*
@@ -24,7 +24,7 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		polynomial = coefficients.clone();
+		myPolynomial = coefficients.clone();
 	}
 
 	/*
@@ -33,8 +33,8 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		int deg = 0;
-		for (int i = 0 ; i <= polynomial.length - 1  ; i++){
-			if (polynomial[i] != 0) {
+		for (int i = 0 ; i <= myPolynomial.length - 1  ; i++){
+			if (myPolynomial[i] != 0) {
 				deg = i;
 			}
 		}
@@ -48,11 +48,11 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		if (n >= polynomial.length) {
+		if (n >= myPolynomial.length) {
 			return 0.0;
 		}
 		else {
-			return polynomial[n];
+			return myPolynomial[n];
 		}
 	}
 
@@ -63,14 +63,14 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		if (n < polynomial.length){
-			polynomial[n] = c;
+		if (n < myPolynomial.length){
+			myPolynomial[n] = c;
 		}
 		else {
 			double[] newPolynomial = new double[n+1];
-			System.arraycopy(polynomial, 0, newPolynomial, 0, polynomial.length);
+			System.arraycopy(myPolynomial, 0, newPolynomial, 0, myPolynomial.length);
 			newPolynomial[n] = c;
-			polynomial = newPolynomial;
+			myPolynomial = newPolynomial;
 		}
 	}
 
@@ -79,9 +79,17 @@ public class Polynomial {
 	 *
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
+	
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int n = Math.max(this.getDegree(), polynomial.getDegree());
+		Polynomial newPolynomial = new Polynomial();
+
+		for (int i = 0 ; i < n ; i++){
+			double newCoefficient = polynomial.getCoefficient(i) + this.getCoefficient(i);
+			newPolynomial.setCoefficient(i, newCoefficient);
+		}
+
+		return newPolynomial;
 	}
 
 	/*
