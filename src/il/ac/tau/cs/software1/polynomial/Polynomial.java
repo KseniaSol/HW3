@@ -84,7 +84,7 @@ public class Polynomial {
 		int n = Math.max(this.getDegree(), polynomial.getDegree());
 		Polynomial newPolynomial = new Polynomial();
 
-		for (int i = 0 ; i < n ; i++){
+		for (int i = 0 ; i <= n ; i++){
 			double newCoefficient = polynomial.getCoefficient(i) + this.getCoefficient(i);
 			newPolynomial.setCoefficient(i, newCoefficient);
 		}
