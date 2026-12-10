@@ -98,8 +98,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		Polynomial newPolynomial = new Polynomial();
+		for (int i = 0 ; i < myPolynomial.length ; i++){
+			newPolynomial.setCoefficient(i, myPolynomial[i] * a);
+		}
+		return newPolynomial;
 	}
 
 	/*
